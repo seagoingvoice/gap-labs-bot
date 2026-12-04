@@ -95,7 +95,7 @@ def home():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True)
-    @client.event
+ @client.event
 async def on_ready():
     await tree.sync()
     print(f"Bot conectado como {client.user}")
