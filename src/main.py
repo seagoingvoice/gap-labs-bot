@@ -1,3 +1,4 @@
+import threading
 import os
 import json
 from datetime import datetime
@@ -94,3 +95,15 @@ def home():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True)
+    @client.event
+async def on_ready():
+    await tree.sync()
+    print(f"Bot conectado como {client.user}")
+
+def iniciar_bot():
+    if DISCORD_TOKEN:
+        client.run(DISCORD_TOKEN)
+    else:
+        print("Error: DISCORD_TOKEN no encontrado")
+threading.Thread(target=iniciar_bot, daemon=True).start()
+
