@@ -36,7 +36,7 @@ tree = app_commands.CommandTree(client)
     notas="Notas Adicionales"
 )
 async def gap_command(interaction: discord.Interaction, codigo: str, servidor: str, vias: str, limite_velocidad: str, trabajo_requerido: str, notas: str):
-    await interaction.response.send_message("🔄 **Recibiendo leak...**", ephemeral=True)
+    await interaction.response.send_message("🔄 **Recibiendo leak...**", ephemeral=False)
     
     embed = discord.Embed(title="📡 Nuevo Leak GAP.LABS", color=0x00ff00, timestamp=datetime.now())
     embed.add_field(name="🔑 Código de Sesión", value=f"```{codigo}```", inline=False)
@@ -53,7 +53,7 @@ async def gap_command(interaction: discord.Interaction, codigo: str, servidor: s
 @tree.command(name="leak", description="Recibe y procesa un leak del servidor GAP.LABS")
 @app_commands.describe(codigo="Código de Sesión", servidor="Nombre del servidor", vias="Vías", limite_velocidad="Límite de Velocidad", trabajo_requerido="Trabajo Requerido", notas="Notas Adicionales")
 async def leak_command(interaction: discord.Interaction, codigo: str, servidor: str, vias: str, limite_velocidad: str, trabajo_requerido: str, notas: str):
-    await interaction.response.send_message("🔄 **Recibiendo leak...**", ephemeral=True)
+    await interaction.response.send_message("🔄 **Recibiendo leak...**", ephemeral=False)
     
     embed = discord.Embed(title="📡 Nuevo Leak GAP.LABS", color=0x00ff00, timestamp=datetime.now())
     embed.add_field(name="🔑 Código de Sesión", value=f"```{codigo}```", inline=False)
