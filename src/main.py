@@ -47,7 +47,7 @@ async def gap_command(interaction: discord.Interaction, codigo: str, servidor: s
     embed.add_field(name="📝 Notas Adicionales", value=notas, inline=False)
     embed.set_footer(text=f"Recibido automáticamente • {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
-    await interaction.followup.send(embed=embed, ephemeral=True)
+    await interaction.followup.send(embed=embed, ephemeral=False)
     leaks.append({"timestamp": datetime.now().isoformat(), "raw": {"codigo": codigo, "servidor": servidor, "vias": vias, "limite_velocidad": limite_velocidad, "trabajo_requerido": trabajo_requerido, "notas": notas}})
 
 @tree.command(name="leak", description="Recibe y procesa un leak del servidor GAP.LABS")
@@ -64,7 +64,7 @@ async def leak_command(interaction: discord.Interaction, codigo: str, servidor: 
     embed.add_field(name="📝 Notas Adicionales", value=notas, inline=False)
     embed.set_footer(text=f"Recibido automáticamente • {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
-    await interaction.followup.send(embed=embed, ephemeral=True)
+    await interaction.followup.send(embed=embed, ephemeral=False)
     leaks.append({"timestamp": datetime.now().isoformat(), "raw": {"codigo": codigo, "servidor": servidor, "vias": vias, "limite_velocidad": limite_velocidad, "trabajo_requerido": trabajo_requerido, "notas": notas}})
 
 # ==================== ENDPOINT PARA LA APP GAP.LABS BOT ====================
